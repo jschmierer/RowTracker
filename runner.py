@@ -3,6 +3,12 @@ from distancedworkout import DistancedWorkout
 from customworkout import CustomWorkout
 from statsdash import StatsDash
 from user import User
+from team import Team
+
+guy = User("jschmierer", "password", 25, "Jakob", "Schmierer")
+team = Team(guy, "Super Rowers")
+print(team)
+
 
 """def validDate(s):
         thirty = (4, 6, 9, 11)
@@ -41,7 +47,7 @@ while not validDate(s):
     s = input()
 print("Valid")"""
 
-user = User("jschmierer", "password10", 17, "Jakob Schmierer")
+user = User("jschmierer", "password10", 17, "Jakob", "Schmierer")
 
 #user.sd.addWorkout()
 #user.sd.printAllWorkouts()

@@ -2,11 +2,13 @@ from statsdash import StatsDash
 
 class User():
 
-    def __init__(self, u, p, a, n):
+    def __init__(self, u, p, a, fn, ln):
         self.user = u
         self.password = p
         self.age = a
-        self.name = n
+        self.firstname = fn
+        self.lastname = ln
+        self.name = f"{fn} {ln}"
         self.sd = StatsDash()
 
     def setUser(self, u):
@@ -27,9 +29,9 @@ class User():
     def getAge(self):
         return self.age
 
-    def setName(self, n):
-        self.name = n
 
     def getName(self):
         return self.name
-    
+
+    def __str__(self):
+        return self.name, self.user, self.password, self.age

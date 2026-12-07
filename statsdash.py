@@ -164,6 +164,12 @@ class StatsDash():
         else:        
             print("Workout format: <intervals> x <distance/time> or <distance/time> or <interval 1 distance/time>, <interval 2 distance/time>, ...")
             types = self.printWorkoutTypes(False)
+            # TO DO
+            # make this work
+            # loop through list of types to see if inputted type matches
+
+            if s in types:
+                l.append()
             print(types)
 
 
