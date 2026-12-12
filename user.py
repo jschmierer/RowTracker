@@ -34,4 +34,9 @@ class User():
         return self.name
 
     def __str__(self):
-        return self.name, self.user, self.password, self.age
+        s = ""
+        s += self.name + ",\t"
+        s += self.user + ",\t"
+        s += self.password + ",\t"
+        s += str(self.age) + ",\t"
+        return s
