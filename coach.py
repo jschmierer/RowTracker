@@ -33,6 +33,10 @@ class Coach(User):
             print("Wrong join code!")
         return
 
+    def addWorkoutToSched(self, team, workout, date):
+        team.addWorkoutToSched(workout, date)
+        return
+
     def __str__(self):
         s = super().__str__()
         s += "\n"

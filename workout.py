@@ -57,14 +57,16 @@ class Workout(ABC):
             return round(2.8 / ((seconds / 500) ** 3), 1)
         seconds = round(math.cbrt(2.8 / data) * 500)
         return Workout.timeFormat(seconds, False)
-
-    def printWorkout(self):
-        print("Date: " + self.date)
-        print("Average heart rate: " + str(self.avgHr) + "\tMax heart rate: " + str(self.maxHr))
+    
+    def __str__(self):
+        s = ""
+        s += f"Date: {self.date}\n"
+        s += f"Average heart rate: {self.avgHr}\tMax heart rate: {self.maxHr}\n"
         if len(self.ints) > 1:
-            print("Overall \t" + self.intervalToString(self.avgInt))
+            s += f"Overall \t{self.intervalToString(self.avgInt)}\n"
         for k in range(len(self.ints)):
             if len(self.ints) > 1:
-                print("Interval " + str(k + 1), end="\t")
-            print(self.intervalToString(self.ints[k]))
+                s += f"Interval {k + 1} \n"
+            s += self.intervalToString(self.ints[k])
+        return s + "\n"
         

@@ -9,13 +9,13 @@ from coach import Coach
 
 guy = Coach("jschmierer", "password", 25, "Jakob", "Schmierer")
 guyteam = guy.createTeam("Super Rowers 2")
-print(guy)
+#print(guy)
 
 dude = Coach("fred850", "password", 43, "Fred", "Smith")
 dudeteam = dude.createTeam("Awesome Boats")
-print(dude)
+#print(dude)
 
-guy.addCoachToTeam(guyteam)
+"""guy.addCoachToTeam(guyteam)
 dude.joinTeam(guyteam)
 
 print()
@@ -29,7 +29,13 @@ print(guy)
 print(dude)
 print(guyteam)
 print()
-print(dudeteam)
+print(dudeteam)"""
+
+workout1 = TimedWorkout([("15:00", 4000, "1:40")])
+workout2 = DistancedWorkout([("45:00", 10000, "2:15"), ("50:00", 10000, "2:30")])
+guy.addWorkoutToSched(guyteam, workout1, "12-25-2026")
+guy.addWorkoutToSched(guyteam, workout2, "12-27-2026")
+print(guyteam)
 
 """def validDate(s):
         thirty = (4, 6, 9, 11)

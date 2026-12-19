@@ -9,6 +9,7 @@ class Team():
         self.name = name
         self.joincode = self.headcoach.lastname + str(random.randint(100, 999))
         self.coachjoincode = str(random.randint(10000000, 99999999))
+        self.sched = {}
 
     def addCoach(self, coach):
         """Adds a new coach to the team."""
@@ -22,6 +23,21 @@ class Team():
         if coach == self.headcoach:
             self.coachjoincode = str(random.randint(10000000, 99999999))
         return self.coachjoincode
+
+    def addWorkoutToSched(self, workout, date):
+        if date in self.sched:
+            self.sched[date].append(workout)
+        self.sched[date] = [workout]
+        return
+
+    def findDateWorkout(self, date):
+        if len(self.sched[date]) == 1:
+            print(f"The workout for {date} is {self.sched[date]}.")
+        else:
+            print(f"The workouts for {date} are: \n")
+            for workout in self.sched[date]:
+                print(workout)
+        return self.sched[date]
 
     def __str__(self):
         s = ""
@@ -38,5 +54,10 @@ class Team():
             for athlete in self.athletes:
                 s += f"{athlete.name}, "
             s = s[:-2]
+        s += "Current workout schedule: \n" 
+        for date, workouts in self.sched.items():
+            s += f"{date} : "
+            for workout in workouts:
+                s += f"{workout}"
         return s
     
