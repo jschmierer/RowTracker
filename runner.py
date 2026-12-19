@@ -28,6 +28,7 @@ print()
 print(guy)
 print(dude)
 print(guyteam)
+print()
 print(dudeteam)
 
 """def validDate(s):
